@@ -2,7 +2,7 @@
 
 #include <linux/abk_fido_key.h>
 
-#if IS_ENABLED(CONFIG_ABK_CONTROL)
+#if IS_ENABLED(CONFIG_ABK_CONTROL) || defined(ABK_FIDO_NYASU_CONTROL)
 #include <linux/abk_control.h>
 #endif
 
@@ -5074,7 +5074,7 @@ static const struct attribute_group abk_fido_attr_group = {
 	.attrs = abk_fido_attrs,
 };
 
-#if IS_ENABLED(CONFIG_ABK_CONTROL)
+#if IS_ENABLED(CONFIG_ABK_CONTROL) || defined(ABK_FIDO_NYASU_CONTROL)
 static bool abk_fido_control_is_enabled(void *data)
 {
 	(void)data;
@@ -5129,7 +5129,7 @@ static int abk_fido_control_run_command(const char *command, void *data)
 static const struct abk_control_ops abk_fido_control_ops = {
 	.id = "abk_fido_key",
 	.name = "ABK FIDO Key",
-	.version = "0.3.0",
+	.version = "0.3.1",
 	.description = "Kernel-side FIDO2 security key with metadata-backed persistence.",
 	.module_dir = "drivers/abk_fido_key",
 	.web_root = "",
@@ -5291,7 +5291,7 @@ static int __init abk_fido_core_init(void)
 	abk_fido_usb_registered = true;
 
 	abk_fido_dev.store.pin_retries = ABK_FIDO_PIN_RETRIES_DEFAULT;
-#if IS_ENABLED(CONFIG_ABK_CONTROL)
+#if IS_ENABLED(CONFIG_ABK_CONTROL) || defined(ABK_FIDO_NYASU_CONTROL)
 	ret = abk_control_register(&abk_fido_control_ops);
 	if (ret)
 		pr_warn("abk_fido_key: control registration failed: %d\n", ret);
@@ -5303,7 +5303,7 @@ static int __init abk_fido_core_init(void)
 static void __exit abk_fido_core_exit(void)
 {
 	cancel_delayed_work_sync(&abk_fido_dev.auth_keepalive_work);
-#if IS_ENABLED(CONFIG_ABK_CONTROL)
+#if IS_ENABLED(CONFIG_ABK_CONTROL) || defined(ABK_FIDO_NYASU_CONTROL)
 	abk_control_unregister(&abk_fido_control_ops);
 #endif
 	if (abk_fido_usb_registered) {

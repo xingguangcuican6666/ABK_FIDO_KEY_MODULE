@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "steps": [
+    {
+      "op": "copy",
+      "path": "common/drivers/abk_fido_key/Kconfig",
+      "source": "files/drivers/abk_fido_key/Kconfig"
+    },
+    {
+      "op": "copy",
+      "path": "common/drivers/abk_fido_key/Makefile",
+      "source": "files/drivers/abk_fido_key/Makefile"
+    },
+    {
+      "op": "copy",
+      "path": "common/drivers/abk_fido_key/core.c",
+      "source": "files/drivers/abk_fido_key/core.c"
+    },
+    {
+      "op": "copy",
+      "path": "common/include/linux/abk_fido_key.h",
+      "source": "files/include/linux/abk_fido_key.h"
+    },
+    {
+      "op": "append",
+      "path": "common/drivers/Kconfig",
+      "text": "source \"drivers/abk_fido_key/Kconfig\""
+    },
+    {
+      "op": "append",
+      "path": "common/drivers/Makefile",
+      "text": "obj-$(CONFIG_ABK_FIDO_KEY) += abk_fido_key/"
+    },
+    {
+      "op": "replace",
+      "path": "common/drivers/usb/gadget/configfs.c",
+      "old": "#include \"u_os_desc.h\"\n",
+      "new": "#include \"u_os_desc.h\"\n#include <linux/abk_fido_key.h>\n"
+    },
+    {
+      "op": "replace",
+      "path": "common/drivers/usb/gadget/configfs.c",
+      "old": "\t\tlist_for_each_entry_safe(f, tmp, &cfg->func_list, list) {\n",
+      "new": "#ifdef CONFIG_ABK_FIDO_KEY\n\t\tret = abk_fido_key_prepare_config(cdev, c, &cfg->func_list);\n\t\tif (ret) {\n\t\t\tpr_err(\"abk_fido_key: prepare_config failed: %d\\n\", ret);\n\t\t\tret = 0;\n\t\t}\n#endif\n\n\t\tlist_for_each_entry_safe(f, tmp, &cfg->func_list, list) {\n"
+    },
+    {
+      "op": "replace",
+      "path": "common/drivers/usb/gadget/configfs.c",
+      "old": "static void gadget_config_attr_release(struct config_item *item)\n{\n\tstruct config_usb_cfg *cfg = to_config_usb_cfg(item);\n\n",
+      "new": "static void gadget_config_attr_release(struct config_item *item)\n{\n\tstruct config_usb_cfg *cfg = to_config_usb_cfg(item);\n\n#ifdef CONFIG_ABK_FIDO_KEY\n\tabk_fido_key_release_config(&cfg->func_list);\n#endif\n\n"
+    },
+    {
+      "op": "replace",
+      "path": "KernelSU/kernel/selinux/rules.c",
+      "old": "    // Allow all binder transactions\n",
+      "new": "    /* ABK FIDO: allow kernel domain access to the persisted metadata store. */\n    ksu_allow(db, \"kernel\", \"metadata_file\", \"dir\", \"search\");\n    ksu_allow(db, \"kernel\", \"metadata_file\", \"file\", \"open\");\n    ksu_allow(db, \"kernel\", \"metadata_file\", \"file\", \"read\");\n    ksu_allow(db, \"kernel\", \"metadata_file\", \"file\", \"write\");\n    ksu_allow(db, \"kernel\", \"metadata_file\", \"file\", \"getattr\");\n\n    // Allow all binder transactions\n"
+    }
+  ]
+}

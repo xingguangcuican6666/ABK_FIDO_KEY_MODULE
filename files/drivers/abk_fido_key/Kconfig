@@ -1,6 +1,7 @@
 config ABK_FIDO_KEY
 	bool "ABK FIDO2 USB Security Key"
 	depends on USB_GADGET
+	default y
 	select CRYPTO
 	select CRYPTO_ECC
 	select CRYPTO_HMAC

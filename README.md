@@ -6,7 +6,15 @@ Android phone build into a composite USB FIDO2 security key.
 `abk_fido_key_module` 是一个 ABK 自定义外部内核模块，用来把 Android
 手机侧内核扩展成一个复合 USB FIDO2 Security Key。
 
-Current version / 当前版本: `0.3.0`
+Current version / 当前版本: `0.3.1`
+
+## NyaSU SDK
+
+在 ABK 的 `test/nyasu-custom-build` 选择 NyaSU，并将本仓库 URL 填入补丁模块列表。
+新版由 SDK 读取 `module.prop` 和 `patchpack.json`，无需运行 setup.sh 或安装外部
+ABK Control。内核需启用 USB_GADGET 与内置 KSU，FIDO 驱动默认启用。
+`KSU_ABK_CONTROL=0` 可关闭控制接口。伴生应用沿用原有安装方式。
+下面的 setup.sh 和阶段选择说明仅适用于旧版 ABK。
 
 ## Overview / 项目概览
 
