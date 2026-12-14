@@ -4,3 +4,6 @@ version=0.3.1
 versionCode=301
 priority=50
 description=USB FIDO2 gadget with the NyaSU built-in ABK Control interface
+abkSchema=1
+abkType=feature
+abkRoots=NyaSU
