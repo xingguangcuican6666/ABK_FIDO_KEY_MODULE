@@ -10,7 +10,7 @@ Current version / 当前版本: `0.3.1`
 
 ## NyaSU SDK
 
-在 ABK 的 `codex/abk-ui-build-flow` 分支将本仓库 URL 填入构建模块列表。选择 NyaSU。补丁依赖 NyaSU 源码布局，无需另选 Control。
+在 ABK 的 `codex/abk-ui-build-flow` 分支将本仓库 URL 填入构建模块列表。支持 NyaSU、KernelSU（Official）、BakaSU 和 SukiSU。None 不支持。
 新版由 SDK 读取 `module.prop` 和 `patchpack.json`，无需运行 setup.sh 或安装外部
 ABK Control。内核需启用 USB_GADGET 与内置 KSU，FIDO 驱动默认启用。
 `KSU_ABK_CONTROL=0` 可关闭控制接口。伴生应用沿用原有安装方式。
